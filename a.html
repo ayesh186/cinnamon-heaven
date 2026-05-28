@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sri Lanka District Map</title>
+
+  <style>
+    body{
+      margin:0;
+      font-family:Arial, sans-serif;
+      background:#f4f4f4;
+      text-align:center;
+    }
+
+    h1{
+      background:#00695c;
+      color:white;
+      padding:20px;
+      margin:0;
+    }
+
+    .container{
+      padding:30px;
+    }
+
+    .map{
+      display:grid;
+      grid-template-columns:repeat(5, 120px);
+      gap:15px;
+      justify-content:center;
+      margin-top:30px;
+    }
+
+    .district{
+      background:white;
+      border-radius:10px;
+      padding:20px 10px;
+      cursor:pointer;
+      transition:0.3s;
+      box-shadow:0 2px 5px rgba(0,0,0,0.2);
+      font-weight:bold;
+    }
+
+    .district:hover{
+      background:#009688;
+      color:white;
+      transform:scale(1.05);
+    }
+
+    #districtPage{
+      display:none;
+      margin-top:40px;
+      background:white;
+      padding:30px;
+      border-radius:12px;
+      max-width:700px;
+      margin-left:auto;
+      margin-right:auto;
+      box-shadow:0 3px 10px rgba(0,0,0,0.2);
+    }
+
+    button{
+      padding:10px 20px;
+      border:none;
+      background:#00695c;
+      color:white;
+      border-radius:8px;
+      cursor:pointer;
+      margin-top:20px;
+    }
+
+    button:hover{
+      background:#004d40;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Sri Lanka District Map</h1>
+
+  <div class="container">
+
+    <!-- District List -->
+    <div class="map" id="mapSection">
+
+      <div class="district" onclick="showDistrict('Colombo')">Colombo</div>
+      <div class="district" onclick="showDistrict('Gampaha')">Gampaha</div>
+      <div class="district" onclick="showDistrict('Kalutara')">Kalutara</div>
+      <div class="district" onclick="showDistrict('Kandy')">Kandy</div>
+      <div class="district" onclick="showDistrict('Galle')">Galle</div>
+
+      <div class="district" onclick="showDistrict('Matara')">Matara</div>
+      <div class="district" onclick="showDistrict('Jaffna')">Jaffna</div>
+      <div class="district" onclick="showDistrict('Kurunegala')">Kurunegala</div>
+      <div class="district" onclick="showDistrict('Badulla')">Badulla</div>
+      <div class="district" onclick="showDistrict('Anuradhapura')">Anuradhapura</div>
+
+      <div class="district" onclick="showDistrict('Trincomalee')">Trincomalee</div>
+      <div class="district" onclick="showDistrict('Batticaloa')">Batticaloa</div>
+      <div class="district" onclick="showDistrict('Hambantota')">Hambantota</div>
+      <div class="district" onclick="showDistrict('Ratnapura')">Ratnapura</div>
+      <div class="district" onclick="showDistrict('Nuwara Eliya')">Nuwara Eliya</div>
+
+    </div>
+
+    <!-- District Page -->
+    <div id="districtPage">
+      <h2 id="districtTitle"></h2>
+
+      <p id="districtContent"></p>
+
+      <button onclick="goBack()">Back to Map</button>
+    </div>
+
+  </div>
+
+  <script>
+
+    function showDistrict(name){
+
+      document.getElementById("mapSection").style.display = "none";
+      document.getElementById("districtPage").style.display = "block";
+
+      document.getElementById("districtTitle").innerHTML = name;
+
+      let content = "";
+
+      if(name === "Colombo"){
+        content = "Welcome to Colombo District page. Colombo is the commercial capital of Sri Lanka.";
+      }
+      else{
+        content = "Welcome to " + name + " District page.";
+      }
+
+      document.getElementById("districtContent").innerHTML = content;
+    }
+
+    function goBack(){
+      document.getElementById("mapSection").style.display = "grid";
+      document.getElementById("districtPage").style.display = "none";
+    }
+
+  </script>
+
+</body>
+</html>
